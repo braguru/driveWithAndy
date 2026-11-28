@@ -3,8 +3,11 @@
    ============================================================ */
 
 const {
-    put, get, head, del, list, generateClientTokenFromReadWriteToken, BlobPreconditionFailedError,
+    put, get, head, del, list, BlobPreconditionFailedError,
 } = require('@vercel/blob');
+// Only the /client entry point exports this. Importing it from the main
+// package gives undefined, which breaks every admin upload.
+const { generateClientTokenFromReadWriteToken } = require('@vercel/blob/client');
 
 const TOKEN = () => process.env.BLOB_READ_WRITE_TOKEN;
 
